@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totallocha · Stories of India, worn</title>
+<meta name="description" content="Oversized tees, T-shirts, sweatshirts and jackets printed with India’s legends, defence, art and places.">
+<link rel="icon" href="assets/brand/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles/site.css">
+<link rel="stylesheet" href="styles/shadcn.css">
+<style>body{margin:0}#app:empty::before{content:"Loading…";display:block;padding:48px;font:500 15px Geist,system-ui,sans-serif;color:#737373}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:system-ui">Turn on JavaScript to use this prototype.</p></noscript>
+<script src="runtime.js"></script>
+<script>
+  // ?start=collection | product | cart | checkout | account | custom | about | admin
+  var start = new URLSearchParams(location.search).get('start') || 'home';
+  TotallochaRuntime.boot({
+    base: 'components/',
+    components: ['ProductCard', 'Main'],
+    root: 'Main',
+    props: { start: start },
+    mount: document.getElementById('app')
+  }).catch(function (e) {
+    document.getElementById('app').textContent = 'The prototype could not load: open it through a web server (see README).';
+    console.error(e);
+  });
+</script>
+</body>
+</html>

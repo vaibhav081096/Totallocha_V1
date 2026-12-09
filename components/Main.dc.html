@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Totallocha · Working prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ds/shadcn-ui/components/bundle.css">
+<script src="ds/shadcn-ui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #171717; background: #ffffff; min-height: 100vh">
+<a class="tl-skip" href="#main">Skip to content</a>
+<div class="tl-annc"><div class="tl-wrap tl-annc-in" style="justify-content: center">Cash on delivery, UPI and easy returns on every stock design</div></div>
+<header class="tl-nav">
+<div class="tl-wrap tl-nav3">
+<nav class="tl-links" aria-label="Main">
+<button class="tl-plain tl-link" onClick="{{goAll}}">Shop</button>
+<div class="tl-dd">
+<button class="tl-plain tl-link" onClick="{{goAll}}" aria-haspopup="true">Collections <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="tl-dd-panel" style="left: 0; transform: none"><div class="tl-dd-box tl-dd6">
+<sc-for list="{{menu}}" as="c" hint-placeholder-count="6"><button class="tl-plain tl-dd-item" onClick="{{c.go}}"><img src="{{c.img}}" alt=""><span>{{c.name}}</span></button></sc-for>
+</div></div>
+</div>
+<button class="tl-plain tl-link" onClick="{{goNew}}">New in</button>
+<button class="tl-plain tl-link" onClick="{{goAbout}}">About</button>
+</nav>
+<button class="tl-plain tl-logo" onClick="{{goHome}}" aria-label="Totallocha home">
+<img src="assets/brand/logo-black.png" alt="" style="width: 30px; height: 30px">
+<span style="font-size: 18px; font-weight: 800; letter-spacing: 0.08em">TOTALLOCHA</span>
+</button>
+<div class="tl-icons">
+<button class="tl-plain tl-icon" onClick="{{goSearch}}" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+<button class="tl-plain tl-icon" onClick="{{goAccount}}" aria-label="Account and orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></button>
+<button class="tl-plain tl-icon" onClick="{{goWish}}" aria-label="{{wishAria}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span class="tl-badge tl-cnt">{{wishCountNum}}</span></button>
+<button class="tl-plain tl-icon" onClick="{{goCart}}" aria-label="{{cartAria}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="tl-badge tl-cnt">{{cartCount}}</span></button>
+</div>
+</div>
+</header>
+
+<main id="main">
+<sc-if value="{{is.home}}" hint-placeholder-val="{{ true }}">
+<h1 class="tl-sr">Totallocha: stories of India, worn</h1>
+<section class="{{hx.cls}}" aria-roledescription="carousel" aria-label="Featured stories" onPointerDown="{{hxDown}}" onPointerUp="{{hxUp}}">
+<div class="tl-hx-track">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<div class="{{s.cls}}" style="{{s.band}}" role="group" aria-roledescription="slide" aria-label="{{s.aria}}" aria-hidden="{{s.hidden}}">
+<div class="tl-hx-media"><img class="tl-hx-img" src="{{s.img}}" alt="{{s.alt}}" draggable="false"></div>
+<div class="tl-wrap tl-hx-copy">
+<div class="tl-hx-txt">
+<p class="tl-hx-kick">{{s.kick}}</p>
+<h2 class="tl-hx-h"><span>{{s.light}}</span><span>{{s.bold}}</span></h2>
+<p class="tl-hx-sub">{{s.sub}}</p>
+<div class="tl-hx-cta"><button class="tl-plain tl-glass" onClick="{{s.cta}}" tabindex="{{s.tab}}">Shop now</button><button class="tl-plain tl-hx-more" onClick="{{s.more}}" tabindex="{{s.tab}}">{{s.moreLabel}}</button></div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="tl-wrap tl-hx-ctrl">
+<div class="tl-hx-dots"><sc-for list="{{slides}}" as="s" hint-placeholder-count="4"><button class="{{s.dotCls}}" onClick="{{s.pick}}" aria-label="{{s.dotAria}}" aria-current="{{s.current}}"><span></span></button></sc-for></div>
+<div style="display: flex; gap: 8px; align-items: center">
+<button class="tl-plain tl-hx-btn" onClick="{{hxPrev}}" aria-label="Previous story"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button class="tl-plain tl-hx-btn" onClick="{{togglePlay}}" aria-label="{{playAria}}"><sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></sc-if></button>
+<button class="tl-plain tl-hx-btn" onClick="{{hxNext}}" aria-label="Next story"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section class="tl-wrap" style="padding-top: 88px; display: flex; flex-direction: column; gap: 24px">
+<div class="tl-row-head"><h2 class="tl-h2">New in</h2><button class="tl-plain tl-pill" onClick="{{goAll}}">View all<span class="tl-pill-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></button></div>
+<div class="tl-grid5">
+<sc-for list="{{newIn}}" as="p" hint-placeholder-count="5"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,380px"></dc-import></sc-for>
+</div>
+<p class="tl-eyebrow" style="text-align: center">Hover over a product to see its back print.</p>
+</section>
+
+<section id="tl-story" class="{{story.cls}}" aria-label="Stories behind the prints" style="margin-top: 96px">
+<div class="tl-st-pin tl-on-dark" style="{{story.bg}}">
+<div class="tl-wrap tl-st-grid">
+<div class="tl-st-txt" aria-live="polite">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="5">
+<div class="{{c.cls}}" aria-hidden="{{c.hidden}}">
+<p class="tl-st-n">{{c.n}} / 05 · {{c.kind}}</p>
+<h2 class="tl-st-h"><span>{{c.light}}</span><span>{{c.bold}}</span></h2>
+<p class="tl-st-line">{{c.line}}</p>
+<div style="display: flex; align-items: center; gap: 16px"><button class="tl-plain tl-btn-line" onClick="{{c.open}}" tabindex="{{c.tab}}">Shop this {{c.kindLower}}</button><span style="font-size: 17px; font-weight: 600">{{c.priceText}}</span></div>
+</div>
+</sc-for>
+</div>
+<div class="tl-st-stage" aria-hidden="true">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="5">
+<div class="{{c.stageCls}}"><span class="tl-st-year">{{c.big}}</span><div class="tl-st-tee tl-st-photo"><img class="tl-face" src="{{c.front}}" alt=""><img class="tl-face b" src="{{c.back}}" alt=""></div></div>
+</sc-for>
+</div>
+<nav class="tl-st-rail" aria-label="Story chapters">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="5"><button class="{{c.railCls}}" onClick="{{c.go}}" aria-current="{{c.current}}"><span class="tl-st-tick"></span><span>{{c.short}}</span></button></sc-for>
+</nav>
+</div>
+<div class="tl-st-foot tl-wrap">
+<span class="tl-st-track"><span class="tl-st-fill" style="{{story.bar}}"></span></span>
+<sc-if value="{{scrolly}}" hint-placeholder-val="{{ false }}"><span class="tl-st-cue">Keep scrolling to turn it around</span></sc-if>
+<sc-if value="{{notScrolly}}" hint-placeholder-val="{{ true }}"><button class="tl-plain tl-st-cue" onClick="{{togglePlay}}" aria-label="{{playAria}}">{{playLabel}}</button></sc-if>
+</div>
+</div>
+</section>
+
+<section class="tl-wrap" style="padding-top: 96px; display: flex; flex-direction: column; gap: 24px">
+<div class="tl-row-head"><h2 class="tl-h2">Shop by type</h2>
+<div style="display: flex; gap: 8px"><button class="tl-plain tl-arrow" onClick="{{stripPrev}}" aria-label="Previous types"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="tl-plain tl-arrow" onClick="{{stripNext}}" aria-label="Next types"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div></div>
+<div id="tl-strip" class="tl-strip">
+<sc-for list="{{types}}" as="c" hint-placeholder-count="4"><button class="tl-plain tl-tile tl-tile-photo" onClick="{{c.go}}"><img src="{{c.img}}" alt=""><span class="tl-tile-lab"><b>{{c.name}}</b><span>{{c.countText}}</span></span></button></sc-for>
+</div>
+</section>
+
+<section class="tl-wrap" style="padding-top: 112px; padding-bottom: 112px">
+<div class="tl-give">
+<span class="tl-give-n">10%</span>
+<p>of our profit keeps girls in school.</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{is.collection}}" hint-placeholder-val="{{ false }}">
+<section class="tl-wrap" style="padding-top: 40px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; color: #737373"><button class="tl-plain tl-ul" onClick="{{goHome}}">Home</button> / {{curCol.name}}</p>
+<h1 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.04em">{{curCol.name}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #525252; max-width: 60ch">{{curCol.blurb}}</p>
+</section>
+<div class="tl-wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 24px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filter"><sc-for list="{{chips}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.label}}</button></sc-for></div>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 500"><span role="status" style="color: #737373; font-weight: 400; margin-right: 8px">{{listCountText}}</span>Sort
+<select onChange="{{setSort}}" value="{{sort}}" style="height: 36px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 0 10px; font: inherit; background: #fff"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+</div>
+<div class="tl-wrap" style="padding-top: 28px; padding-bottom: 96px">
+<div class="tl-grid4"><sc-for list="{{list}}" as="p" hint-placeholder-count="5"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,400px"></dc-import></sc-for></div>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; border: 1px dashed #d4d4d4; border-radius: 14px; text-align: center; color: #525252">Nothing here yet. <button class="tl-plain tl-ul" onClick="{{goAll}}">See all designs</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.search}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">Search</h1>
+<label style="display: flex; flex-direction: column; gap: 8px; max-width: 560px; font-size: 14px; font-weight: 500">Search designs and stories
+<x-import component-from-global-scope="Shadcn.Input" value="{{query}}" on-change="{{setQuery}}" placeholder="Try Rafale, Everest or jacket" style="height: 44px"></x-import></label>
+<span role="status" style="font-size: 14px; color: #737373">{{searchStatus}}</span>
+<div class="tl-grid4"><sc-for list="{{results}}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,400px"></dc-import></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.product}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 20px; font-size: 13px; color: #737373"><button class="tl-plain tl-ul" onClick="{{goHome}}">Home</button> / <button class="tl-plain tl-ul" onClick="{{prod.goCol}}">{{prod.colName}}</button> / {{prod.name}}</div>
+<div class="tl-wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 20px; padding-bottom: 72px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="tl-plain tl-pdp-media" onClick="{{flipView}}" aria-label="{{flipAria}}">
+<span class="{{pdpCls}}"><img class="tl-fc-f" src="{{prod.front}}" alt="{{prod.frontAlt}}"><img class="tl-fc-b" src="{{prod.back}}" alt="{{prod.backAlt}}"></span>
+<span class="tl-pdp-hint">{{flipHint}}</span>
+</button>
+<div style="display: flex; gap: 10px" role="group" aria-label="Product views">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" aria-label="{{v.label}}" aria-pressed="{{v.on}}" class="{{v.cls}}"><img src="{{v.src}}" alt=""><span>{{v.label}}</span></button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 380px; max-width: 520px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p class="tl-eyebrow">{{prod.colName}}</p>
+<h1 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 800; letter-spacing: -0.03em">{{prod.title}}</h1>
+<p style="margin: 0; display: flex; gap: 10px; align-items: baseline"><span style="font-size: 22px; font-weight: 700">{{prod.priceText}}</span><span style="font-size: 13px; color: #737373">Inclusive of all taxes</span></p>
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 500">Colour: <span style="color: #525252; font-weight: 400">{{prod.colour}}</span></p>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 500; margin-bottom: 10px">Size: <span style="color: #525252; font-weight: 400">{{sizeName}}</span></legend>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{sizes}}" as="s" hint-placeholder-count="5"><button class="{{s.cls}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" disabled="{{s.dis}}">{{s.label}}</button></sc-for></div>
+<sc-if value="{{sizeErr}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err" role="alert">Choose a size to add this to your cart.</span></sc-if>
+<sc-if value="{{soldOut.any}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #525252">{{soldOut.text}} <button class="tl-plain tl-ul" onClick="{{notifyMe}}" style="font-weight: 500; color: #171717">Tell me when it’s back</button></p></sc-if>
+</fieldset>
+<div style="display: flex; gap: 10px">
+<div class="tl-full" style="flex: 1"><x-import component-from-global-scope="Shadcn.Button" size="lg" class="tl-btn-crystal" on-click="{{addToCart}}">Add to cart</x-import></div>
+<x-import component-from-global-scope="Shadcn.Button" variant="outline" size="icon" on-click="{{prod.wish}}" aria-label="{{prod.wishLabel}}" aria-pressed="{{prod.wished}}" style="width: 52px; height: 52px"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{prod.heartFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #f5f5f5; border-radius: 10px; padding: 14px 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500">Check delivery to your PIN code
+<span style="display: flex; gap: 8px"><span style="flex: 1"><x-import component-from-global-scope="Shadcn.Input" value="{{pdpPin}}" on-change="{{setPdpPin}}" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" style="width: 100%"></x-import></span><x-import component-from-global-scope="Shadcn.Button" variant="outline" on-click="{{checkPin}}">Check</x-import></span></label>
+<span role="status" style="font-size: 13px; color: #404040">{{pinMsg}}</span>
+</div>
+<div class="tl-on-dark" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 14px; background: #171717; color: #fafafa">
+<p style="margin: 0; font-size: 13px; color: #a3a3a3">The story behind the print</p>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #e5e5e5">{{prod.story}}</p>
+</div>
+<div>
+<sc-for list="{{acc}}" as="a" hint-placeholder-count="3"><div style="border-top: 1px solid #e5e5e5"><button onClick="{{a.toggle}}" aria-expanded="{{a.open}}" style="width: 100%; display: flex; justify-content: space-between; padding: 16px 0; background: none; border: 0; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; color: #171717"><span>{{a.title}}</span><span aria-hidden="true">{{a.sign}}</span></button><sc-if value="{{a.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 16px; font-size: 14px; line-height: 22px; color: #525252">{{a.body}}</p></sc-if></div></sc-for>
+</div>
+</div>
+</div>
+<section class="tl-wrap" style="padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">You may also like</h2>
+<div class="tl-grid4"><sc-for list="{{related}}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,400px"></dc-import></sc-for></div>
+</section>
+</sc-if>
+<sc-if value="{{is.cart}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="display: flex; flex-wrap: wrap; gap: 40px; padding-top: 40px; padding-bottom: 96px">
+<div style="flex: 999 1 560px; min-width: 0">
+<h1 style="margin: 0 0 20px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">Your cart ({{cartCount}})</h1>
+<sc-for list="{{lines}}" as="it" hint-placeholder-count="2"><div style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #e5e5e5; align-items: center; flex-wrap: wrap">
+<button class="tl-plain" onClick="{{it.open}}" aria-label="Open {{it.name}}" style="width: 96px; height: 120px; border-radius: 10px; overflow: hidden; border: 1px solid #eee"><img src="{{it.front}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; font-weight: 600">{{it.title}}</span>
+<span style="font-size: 13px; color: #737373">{{it.variant}}</span>
+<div style="display: flex; align-items: center; gap: 4px; margin-top: 6px; flex-wrap: wrap">
+<button onClick="{{it.dec}}" aria-label="Decrease quantity of {{it.name}}" style="width: 36px; height: 36px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-size: 14px; font-weight: 500">{{it.qty}}</span>
+<button onClick="{{it.inc}}" aria-label="Increase quantity of {{it.name}}" style="width: 36px; height: 36px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; cursor: pointer">+</button>
+<button class="tl-plain tl-ul" onClick="{{it.remove}}" style="margin-left: 16px; font-size: 13px; color: #525252; min-height: 32px">Remove</button>
+<button class="tl-plain tl-ul" onClick="{{it.save}}" style="margin-left: 12px; font-size: 13px; color: #525252; min-height: 32px">Move to wishlist</button>
+</div></div>
+<span style="font-size: 16px; font-weight: 600">{{it.lineText}}</span>
+</div></sc-for>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 48px 0; border-top: 1px solid #e5e5e5; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Your cart is empty</h2><p style="margin: 0; font-size: 14px; color: #737373">Every design has a story. Start with one.</p><x-import component-from-global-scope="Shadcn.Button" class="tl-btn-crystal" on-click="{{goAll}}">Explore designs</x-import></div></sc-if>
+<p style="margin: 16px 0 0; padding: 14px 16px; border-radius: 10px; background: #f5f5f5; font-size: 13px; line-height: 20px; color: #404040">Stock designs can be returned within [X] days. Custom orders are made for you and can’t be returned. Refunds go back to your original payment method.</p>
+</div>
+<sc-if value="{{cartHasItems}}" hint-placeholder-val="{{ true }}">
+<aside style="flex: 1 1 320px; max-width: 420px" aria-label="Order summary">
+<div style="position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #e5e5e5; border-radius: 14px; box-shadow: var(--shadow-sm)">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Order summary</h2>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px"><span>Subtotal ({{itemsText}})</span><span>{{subText}}</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px"><span>Shipping</span><span style="color: #525252">[₹ —]</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; border-top: 1px solid #e5e5e5; padding-top: 14px"><span>Total</span><span>{{subText}} + shipping</span></p>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #f5f5f5; font-size: 13px; line-height: 20px">Pay online with UPI and skip the cash-on-delivery fee.</p>
+<div class="tl-full"><x-import component-from-global-scope="Shadcn.Button" size="lg" class="tl-btn-crystal" on-click="{{goCheckout}}">Checkout securely</x-import></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Coupon code<span style="display: flex; gap: 8px"><span style="flex: 1"><x-import component-from-global-scope="Shadcn.Input" value="{{coupon}}" on-change="{{setCoupon}}" aria-invalid="{{couponErr}}" style="width: 100%"></x-import></span><x-import component-from-global-scope="Shadcn.Button" variant="outline" on-click="{{applyCoupon}}">Apply</x-import></span></label>
+<sc-if value="{{couponErr}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err" role="alert">This code isn’t valid. Check the spelling or try another code.</span></sc-if>
+</div>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.checkout}}" hint-placeholder-val="{{ false }}">
+<div style="background: #fafafa">
+<div class="tl-wrap" style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 32px; padding-bottom: 96px">
+<form onSubmit="{{pay}}" novalidate style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<ol aria-label="Checkout progress" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 500"><sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li style="{{s.style}}">{{s.label}}</li></sc-for></ol>
+<sc-if value="{{formErrCount}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 12px 16px; border: 1px solid #fecaca; background: #fef2f2; border-radius: 10px; font-size: 14px; color: #991b1b">Some details are missing. Check the highlighted fields below to place your order.</div></sc-if>
+<section style="background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">1 · Contact</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Mobile number (10 digits)<x-import component-from-global-scope="Shadcn.Input" value="{{f.phone}}" on-change="{{set.phone}}" inputmode="tel" autocomplete="tel-national" maxlength="10" aria-invalid="{{e.phone}}"></x-import></label>
+<x-import component-from-global-scope="Shadcn.Button" variant="outline" on-click="{{sendOtp}}">{{otpBtn}}</x-import>
+</div>
+<sc-if value="{{e.phone}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err">Enter a 10-digit mobile number.</span></sc-if>
+<sc-if value="{{otpSent}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; max-width: 260px">OTP sent by SMS and WhatsApp (any 6 digits in this prototype)<x-import component-from-global-scope="Shadcn.Input" value="{{f.otp}}" on-change="{{set.otp}}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-invalid="{{e.otp}}"></x-import></label></sc-if>
+<sc-if value="{{e.otp}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err">Enter the 6-digit code we sent.</span></sc-if>
+</section>
+<section style="background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">2 · Delivery address</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Full name<x-import component-from-global-scope="Shadcn.Input" value="{{f.name}}" on-change="{{set.name}}" autocomplete="name" aria-invalid="{{e.name}}"></x-import></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">PIN code<x-import component-from-global-scope="Shadcn.Input" value="{{f.pin}}" on-change="{{set.pin}}" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-invalid="{{e.pin}}"></x-import></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">City and state<x-import component-from-global-scope="Shadcn.Input" value="{{f.city}}" on-change="{{set.city}}" autocomplete="address-level2" aria-invalid="{{e.city}}"></x-import></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Flat, building, street<x-import component-from-global-scope="Shadcn.Input" value="{{f.addr}}" on-change="{{set.addr}}" autocomplete="street-address" aria-invalid="{{e.addr}}"></x-import></label>
+<sc-if value="{{e.addrAny}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err">Fill in your name, a 6-digit PIN code, city and street address.</span></sc-if>
+</section>
+<section style="background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">3 · Payment</h2>
+<div role="radiogroup" aria-label="Payment method" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="{{m.style}}"><span style="width: 18px; height: 18px; border-radius: 999px; border: 2px solid #171717; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="{{m.dot}}"></span></span><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 15px; font-weight: 500">{{m.title}}</span><span style="font-size: 13px; color: #737373">{{m.sub}}</span></span></button></sc-for>
+</div>
+</section>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 4px 2px">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; cursor: pointer"><x-import component-from-global-scope="Shadcn.Checkbox" checked="{{agreed}}" on-checked-change="{{setAgreed}}" aria-invalid="{{e.agree}}" style="margin-top: 2px"></x-import><span>I have read and agree to the <span class="tl-ul">Terms &amp; conditions</span>, <span class="tl-ul">Privacy policy</span> and <span class="tl-ul">Refund &amp; shipping policy</span>.</span></label>
+<sc-if value="{{e.agree}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err" style="padding-left: 26px">Please accept the policies to place your order.</span></sc-if>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #525252; cursor: pointer"><x-import component-from-global-scope="Shadcn.Checkbox" checked="{{optin}}" on-checked-change="{{setOptin}}"></x-import>Send me new drops on WhatsApp (optional)</label>
+</div>
+<div class="tl-full"><x-import component-from-global-scope="Shadcn.Button" type="submit" size="lg" class="tl-btn-crystal">{{payLabel}}</x-import></div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 12px; color: #737373; border-top: 1px dashed #d4d4d4; padding-top: 12px; cursor: pointer"><x-import component-from-global-scope="Shadcn.Switch" checked="{{simFail}}" on-checked-change="{{setSimFail}}"></x-import>Prototype control: simulate a failed payment</label>
+</form>
+<aside style="flex: 1 1 320px; max-width: 400px" aria-label="Order summary">
+<div style="position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #e5e5e5; border-radius: 14px; background: #fff">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Order summary ({{cartCount}})</h2>
+<sc-for list="{{lines}}" as="it" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: center"><img src="{{it.front}}" alt="" style="width: 52px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #eee"><div style="flex: 1; font-size: 14px"><div style="font-weight: 500">{{it.name}}</div><div style="color: #737373">{{it.variantShort}} · Qty {{it.qty}}</div></div><span style="font-size: 14px">{{it.lineText}}</span></div></sc-for>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid #e5e5e5; padding-top: 12px"><span>Subtotal</span><span>{{subText}}</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px"><span>Shipping</span><span style="color: #525252">[₹ —]</span></p>
+<sc-if value="{{isCod}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; display: flex; justify-content: space-between; font-size: 14px"><span>Cash-on-delivery fee</span><span style="color: #525252">[₹ —]</span></p></sc-if>
+<p style="margin: 0; display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; border-top: 1px solid #e5e5e5; padding-top: 12px"><span>Total</span><span>{{subText}} + shipping</span></p>
+</div>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.paying}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 48px 16px">
+<span class="tl-spin" aria-hidden="true"></span><h1 style="margin: 0; font-size: 24px; font-weight: 700">Confirming your payment…</h1><p style="margin: 0; font-size: 14px; color: #737373">Please keep this page open.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{is.failed}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding-top: 48px; padding-bottom: 96px">
+<span style="width: 56px; height: 56px; border-radius: 999px; background: #fef2f2; color: #b91c1c; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700" aria-hidden="true">!</span>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Payment didn’t go through</h1>
+<p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 24px; color: #525252">No money was taken. If your bank shows a deduction, it is refunded automatically. Your cart is saved.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><x-import component-from-global-scope="Shadcn.Button" size="lg" class="tl-btn-crystal" on-click="{{retry}}">Try again</x-import><x-import component-from-global-scope="Shadcn.Button" size="lg" variant="outline" on-click="{{goCheckout}}">Choose another method</x-import></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #171717; color: #fff; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em">Order {{last.no}} placed</h1>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 26px; color: #525252">Thank you, {{last.first}}. We’ve sent the details to your WhatsApp. {{last.items}} on its way — and 10% of our profit from this order supports girls’ education.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px"><x-import component-from-global-scope="Shadcn.Button" size="lg" class="tl-btn-crystal" on-click="{{goAccount}}">Track order</x-import><x-import component-from-global-scope="Shadcn.Button" size="lg" variant="outline" on-click="{{goAll}}">Keep shopping</x-import></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.account}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 40px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px; max-width: 880px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">My orders</h1>
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="1"><div style="border: 1px solid #e5e5e5; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-size: 16px; font-weight: 600">Order {{o.no}}: {{o.countText}}, {{o.totalText}}</span><span style="font-size: 13px; color: #525252">Paid by {{o.method}}</span></div>
+<ol aria-label="Order status" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{o.track}}" as="t" hint-placeholder-count="5"><li style="{{t.style}}">{{t.label}}</li></sc-for></ol>
+<span style="font-size: 13px; color: #737373">Updates arrive on WhatsApp at +91 {{o.phone}}.</span>
+</div></sc-for>
+<sc-if value="{{noOrders}}" hint-placeholder-val="{{ true }}"><div style="padding: 40px; border: 1px dashed #d4d4d4; border-radius: 14px; color: #525252">No orders yet. <button class="tl-plain tl-ul" onClick="{{goAll}}">Find your first story</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.wish}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 40px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">Wishlist ({{wishCountNum}})</h1>
+<div class="tl-grid4"><sc-for list="{{wishList}}" as="p" hint-placeholder-count="2"><dc-import name="ProductCard" item="{{p}}" hint-size="100%,420px"></dc-import></sc-for></div>
+<sc-if value="{{wishEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; border: 1px dashed #d4d4d4; border-radius: 14px; color: #525252">Tap the heart on any design to save it here.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.custom}}" hint-placeholder-val="{{ false }}">
+<div class="tl-wrap" style="padding-top: 40px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px; max-width: 880px">
+<p class="tl-eyebrow">Custom orders</p>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Your design, printed for your team, college or event</h1>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #525252">Price per piece drops as quantity grows. We send a free mockup on WhatsApp, and you pay only after you approve it.</p>
+<sc-if value="{{customSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 20px; border-radius: 14px; background: #f5f5f5; font-size: 15px">Request received. We’ll send your mockup on WhatsApp within [24] hours.</div></sc-if>
+<sc-if value="{{customForm}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{sendCustom}}" novalidate style="display: flex; flex-direction: column; gap: 14px; border: 1px solid #e5e5e5; border-radius: 14px; padding: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Quantity (minimum [10])<x-import component-from-global-scope="Shadcn.Input" value="{{cq}}" on-change="{{setCq}}" inputmode="numeric"></x-import></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">WhatsApp number<x-import component-from-global-scope="Shadcn.Input" value="{{cphone}}" on-change="{{setCphone}}" inputmode="tel"></x-import></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Tell us about your design<x-import component-from-global-scope="Shadcn.Textarea" value="{{cnote}}" on-change="{{setCnote}}" placeholder="Garment, colours, print placement, deadline"></x-import></label>
+<span style="font-size: 13px; color: #525252">{{tierText}}</span>
+<sc-if value="{{customErr}}" hint-placeholder-val="{{ false }}"><span class="tl-field-err" role="alert">Enter a quantity of at least 10 and a 10-digit WhatsApp number.</span></sc-if>
+<div class="tl-full"><x-import component-from-global-scope="Shadcn.Button" type="submit" size="lg" class="tl-btn-crystal">Request a free mockup</x-import></div>
+</form>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.about}}" hint-placeholder-val="{{ false }}">
+<section class="tl-wrap" style="padding-top: 72px; padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h1 class="tl-h3-title" style="font-size: clamp(48px, 6.4vw, 96px)"><span>Bharat</span><span>to Global.</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 30px; color: #404040; max-width: 42ch">Totallocha is an apparel brand from Thane. We print India’s legends, defence, art and places on everyday wear, so every piece starts a conversation.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="tl-plain tl-btn-crystal tl-h3-btn" onClick="{{goAll}}">Shop the stories</button><button class="tl-plain tl-h3-btn tl-h3-ghost" onClick="{{goCustom}}">Custom orders</button></div>
+</div>
+<div class="tl-about-pair"><img src="{{aboutA}}" alt="Everest oversized tee, back"><img src="{{aboutB}}" alt="Rafale oversized tee, back"></div>
+</section>
+<section class="tl-wrap" style="padding-bottom: 112px">
+<div class="tl-about-row">
+<div><b>Stock designs</b><span>Most of what we sell, ready to ship.</span></div>
+<div><b>Custom orders</b><span>Your design for a team, college or event.</span></div>
+<div><b>10% for girls’ education</b><span>From our net profit, on every order.</span></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{is.admin}}" hint-placeholder-val="{{ false }}">
+<div style="background: #fafafa; min-height: 70vh">
+<div class="tl-wrap" style="padding-top: 32px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div><p class="tl-eyebrow">Admin · staff only</p><h1 style="margin: 4px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">Orders</h1></div>
+<span style="font-size: 13px; color: #737373">Sample orders plus any you place in this prototype</span>
+</div>
+<div class="tl-kpis"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="tl-kpi"><span>{{k.label}}</span><b>{{k.value}}</b></div></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filter orders by status"><sc-for list="{{adminTabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}}</button></sc-for></div>
+<div class="tl-table-box">
+<table class="tl-table">
+<thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">Total</th><th scope="col">Payment</th><th scope="col">Status</th><th scope="col"><span class="tl-sr">Action</span></th></tr></thead>
+<tbody>
+<sc-for list="{{adminRows}}" as="r" hint-placeholder-count="5"><tr>
+<td><b>{{r.no}}</b><span class="tl-td-sub">{{r.when}}</span></td>
+<td>{{r.customer}}<span class="tl-td-sub">{{r.city}}</span></td>
+<td>{{r.itemsText}}</td>
+<td>{{r.totalText}}</td>
+<td><span class="{{r.payCls}}">{{r.payText}}</span></td>
+<td><label class="tl-sr" for="{{r.selId}}">Status of {{r.no}}</label><select id="{{r.selId}}" class="tl-select" value="{{r.stepVal}}" onChange="{{r.setStep}}"><option value="0">Placed</option><option value="1">Packed</option><option value="2">Shipped</option><option value="3">Out for delivery</option><option value="4">Delivered</option></select></td>
+<td><button class="tl-plain tl-adv" onClick="{{r.advance}}" disabled="{{r.done}}">{{r.nextLabel}}</button></td>
+</tr></sc-for>
+</tbody>
+</table>
+<sc-if value="{{adminEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 32px; text-align: center; font-size: 14px; color: #737373">No orders with this status.</p></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+
+<footer class="tl-foot" style="background: #171717; color: #a3a3a3">
+<div class="tl-wrap" style="padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+<div style="display: flex; gap: 12px; align-items: center"><img src="assets/brand/logo-white.png" alt="" style="width: 36px; height: 36px"><span style="color: #fafafa; font-weight: 800; letter-spacing: 0.08em">TOTALLOCHA</span></div>
+<nav aria-label="Footer" style="display: flex; gap: 8px 28px; flex-wrap: wrap; font-size: 14px"><button class="tl-plain" onClick="{{goAll}}">Shop</button><button class="tl-plain" onClick="{{goCustom}}">Custom orders</button><button class="tl-plain" onClick="{{goAccount}}">Track order</button><button class="tl-plain" onClick="{{goAbout}}">About</button><span>Size guide</span><span>Returns</span></nav>
+<div style="display: flex; gap: 8px" aria-label="Contact us" role="group">
+<button class="tl-plain tl-soc" onClick="{{waToast}}" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></button>
+<button class="tl-plain tl-soc" onClick="{{callToast}}" aria-label="Call us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"></path></svg></button>
+<button class="tl-plain tl-soc" onClick="{{igToast}}" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></button>
+<button class="tl-plain tl-soc" onClick="{{liToast}}" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></button>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 12px; border-top: 1px solid #262626; padding-top: 20px"><span>© 2026 Totallocha LLP, Thane</span><span style="display: flex; gap: 16px; flex-wrap: wrap"><span>Terms</span><span>Privacy</span><span>Refunds and shipping</span><span>Grievance officer: [name]</span><button class="tl-plain" onClick="{{goAdmin}}">Admin</button></span></div>
+</div>
+</footer>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="tl-toast" role="status"><span>{{toast}}</span><sc-if value="{{toastCart}}" hint-placeholder-val="{{ false }}"><button class="tl-plain tl-ul" onClick="{{goCart}}" style="color: #fafafa; font-weight: 500">View cart</button></sc-if></div></sc-if>
+<button class="tl-wa" style="border: 0; cursor: pointer; font: inherit" onClick="{{waToast}}" aria-label="Chat with us on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span class="tl-wa-label">WhatsApp us</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["home","collection","product","cart","checkout","account","custom","about","admin"],"default":"home"},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const s = (p && p.start) || 'home';
+    const seeded = s === 'cart' || s === 'checkout';
+    this.N = 5;
+    this.state = { screen: s, pid: 'rafale', view: 0, size: '', sizeErr: false, open: 0, pdpPin: '', pinMsg: '',
+      c: 'all', sort: 'featured', query: '', hs: 0, playing: true, chap: 0, scrolly: false,
+      cart: seeded ? [{ id: 'rafale', size: 'L', qty: 1 }, { id: 'drdo', size: 'M', qty: 1 }] : [],
+      wish: [], toast: '', toastCart: false, coupon: '', couponErr: false,
+      f: { phone: '', otp: '', name: '', pin: '', city: '', addr: '' }, otpSent: false, method: 'upi', agreed: false, optin: false, tried: false, simFail: false,
+      orders: [
+        { no: '#TL-1045', sample: true, customer: 'Aarav S.', city: 'Pune', when: 'Today, 10:42', lines: [['rafale', 1], ['everest', 1]], method: 'UPI', paid: true, step: 0 },
+        { no: '#TL-1044', sample: true, customer: 'Meera K.', city: 'Bengaluru', when: 'Today, 09:15', lines: [['drdo', 1]], method: 'Cash on delivery', paid: false, step: 0 },
+        { no: '#TL-1043', sample: true, customer: 'Rohan P.', city: 'Thane', when: 'Yesterday', lines: [['himalaya', 1]], method: 'Card', paid: true, step: 1 },
+        { no: '#TL-1042', sample: true, customer: 'Ishita D.', city: 'Delhi', when: 'Yesterday', lines: [['arjun', 2]], method: 'UPI', paid: true, step: 2 },
+        { no: '#TL-1041', sample: true, customer: 'Kabir M.', city: 'Mumbai', when: '2 days ago', lines: [['everest', 1]], method: 'Net banking', paid: true, step: 4 }
+      ],
+      adminTab: 'all', last: null, cq: '', cphone: '', cnote: '', customTried: false, customSent: false };
+  }
+  componentDidMount(){
+    const w = typeof window !== 'undefined' ? window : null; if (!w) return;
+    this.rm = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // A real browser window scrolls the story; the tall canvas frame does not, so there the chapters play on a timer.
+    this.fit = () => { const sc = w.innerHeight < 1400; if (sc !== this.state.scrolly) this.setState({ scrolly: sc }); this.onScroll(); };
+    this.onScroll = () => { if (this.raf) return; this.raf = w.requestAnimationFrame(() => { this.raf = 0;
+      const el = document.getElementById('tl-story'); if (!el || !this.state.scrolly) return;
+      const pin = el.firstElementChild, r = el.getBoundingClientRect(), total = el.offsetHeight - pin.offsetHeight; if (total <= 0) return;
+      const hd = parseFloat(getComputedStyle(el).getPropertyValue('--hdr')) || 0, t = Math.min(1, Math.max(0, (hd - r.top) / total));
+      const x = t * this.N, k = Math.min(this.N - 1, Math.floor(x)), local = k === this.N - 1 && t >= 1 ? 1 : x - k;
+      el.style.setProperty('--p', local.toFixed(3));
+      if (k !== this.state.chap) this.setState({ chap: k }); }); };
+    w.addEventListener('scroll', this.onScroll, true); w.addEventListener('resize', this.fit);
+    this.fit();
+    if (this.rm) this.setState({ playing: false });
+    this.t = setInterval(() => { const S = this.state; if (!S.playing || S.screen !== 'home') return;
+      this.tick = (this.tick || 0) + 1;
+      const up = { hs: (S.hs + 1) % 4 }; if (!S.scrolly) up.chap = (S.chap + 1) % this.N; this.setState(up); }, 6000);
+  }
+  componentWillUnmount(){ clearInterval(this.t); clearTimeout(this.tt); clearTimeout(this.pt); try { window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.fit); } catch (e) {} }
+  go(screen, extra){ this.setState({ screen, ...(extra || {}) }); try { window.scrollTo({ top: 0 }); } catch (e) {} }
+  say(msg, cart){ clearTimeout(this.tt); this.setState({ toast: msg, toastCart: !!cart }); this.tt = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  renderVals() {
+    const S = this.state, B = 'assets/', fmt = n => '₹' + n.toLocaleString('en-IN');
+    const COL = {
+      defence: { name: 'Defence & Space', blurb: 'The forces, labs and machines that keep India safe.' },
+      terrain: { name: 'Travel & Terrain', blurb: 'Mountains and the roads that lead to them.' }
+    };
+    const TYPE = { oversized: 'Oversized tees', tee: 'T-shirts', sweat: 'Sweatshirts', jacket: 'Jackets' };
+    // id, name, type, kind, collection, price, colour, front, back, story, new
+    const RAW = [
+      ['rafale','Rafale','oversized','Oversized tee','defence',999,'Olive green','products/rafale-front.jpg','products/rafale-back.jpg','The twin-engine fighter that joined the Indian Air Force in 2020, printed inside the IAF roundel on the back.'],
+      ['drdo','DRDO','sweat','Sweatshirt','defence',1499,'Navy blue','products/drdo-front.jpg','products/drdo-back.jpg','India’s Defence Research and Development Organisation, founded in 1958: the labs behind Agni, Tejas and Arjun. The back reads “We are everywhere. We are DRDO.”'],
+      ['everest','Mt Everest','oversized','Oversized tee','terrain',1200,'White','products/everest-front.jpg','products/everest-back.jpg','At 8,848.86 m, the world’s highest peak, on the border of Nepal and China. The back carries its location, height and coordinates.'],
+      ['himalaya','Himalaya','jacket','Bomber jacket','terrain',2499,'Black','products/himalaya-front.jpg','products/himalaya-back.jpg','The Himalaya stretch about 2,400 km across five countries. The back reads “Himalaya calling out!!” over snow peaks.'],
+      ['arjun','Arjun MK-1','tee','T-shirt','defence',500,'Bottle green','products/arjun-front.jpg','products/arjun-back.jpg','India’s main battle tank, designed by DRDO and built at the Heavy Vehicles Factory in Avadi, Chennai.']
+    ];
+    const P = RAW.map(([id, name, type, kind, col, price, colour, f, b, story]) => ({ id, name, type, kind, col, price, colour, story, title: name + ' ' + kind.toLowerCase(),
+      priceText: fmt(price), colName: COL[col].name, typeName: TYPE[type], front: B + f, back: B + b, frontAlt: name + ' ' + kind.toLowerCase() + ', front', backAlt: name + ' ' + kind.toLowerCase() + ', back' }));
+    const byId = Object.fromEntries(P.map(p => [p.id, p]));
+    const SOLD = { himalaya: ['XXL'], arjun: ['S'] };
+    const wishSet = new Set(S.wish);
+    const toggleWish = id => { const has = wishSet.has(id); this.setState({ wish: has ? S.wish.filter(x => x !== id) : S.wish.concat(id) }); this.say(has ? 'Removed from wishlist' : 'Saved to wishlist'); };
+    const openP = id => this.go('product', { pid: id, view: 0, size: '', sizeErr: false, open: 0, pinMsg: '' });
+    const card = p => ({ ...p, wished: wishSet.has(p.id), open: () => openP(p.id), wish: () => toggleWish(p.id) });
+    const is = { [S.screen]: true };
+    const goC = k => () => this.go('collection', { c: k });
+    const menu = [['defence', byId.rafale.back], ['terrain', byId.everest.back], ['oversized', byId.everest.front], ['tee', byId.arjun.front], ['sweat', byId.drdo.front], ['jacket', byId.himalaya.front]]
+      .map(([k, img]) => ({ name: COL[k] ? COL[k].name : TYPE[k], img, go: goC(k) }));
+    // hero carousel
+    const HS = [
+      ['hero/mewar.jpg','#84010e',false,'Legends & Leaders','Ranbhoomi ra sher,','Rana.','Maharana Pratap of Mewar, written in his own Mewari.','Man in a red Totallocha tee with a Maharana Pratap print',goC('all'),'See all designs'],
+      ['hero/garud.jpg','#213e27',false,'Defence & Space','Garud Commando','Force.','The special forces of the Indian Air Force, on bottle green.','Man in a green Garud Commando Force tee',goC('defence'),'Explore Defence & Space'],
+      ['hero/meghdoot.jpg','#174871',false,'Defence & Space','Operation','Meghdoot.','1984: the Indian Army secures Siachen, the highest battlefield on earth.','Young man in a navy Operation Meghdoot tee, seated',goC('defence'),'Explore Defence & Space'],
+      ['hero/everest.jpg','#edebf2',true,'Travel & Terrain','The Mount','Everest.','8,848.86 m, printed big on the back.','Man seen from behind in a white tee with a Mount Everest back print',() => openP('everest'),'See the Everest tee']
+    ];
+    const slides = HS.map(([img, band, light, kick, l1, l2, sub, alt, cta, moreLabel], k) => { const on = k === S.hs; return { img: B + img, kick, light: l1, bold: l2, sub, alt, moreLabel,
+      cls: 'tl-hx-slide' + (light ? ' is-light' : '') + (on ? ' is-on' : ''), band: 'background-color: ' + band, hidden: on ? 'false' : 'true', tab: on ? '0' : '-1',
+      aria: (k + 1) + ' of 4', cta: goC('all'), more: cta, dotCls: 'tl-plain tl-hx-dot' + (on ? ' is-on' + (S.playing ? ' is-run' : '') : ''), dotAria: 'Show story ' + (k + 1) + ': ' + l1 + ' ' + l2,
+      current: on ? 'true' : 'false', pick: () => this.setState({ hs: k }) }; });
+    const hx = { cls: 'tl-hx' + (HS[S.hs][2] ? ' is-light' : '') };
+    const hxGo = d => this.setState({ hs: (S.hs + d + 4) % 4 });
+    // story chapters
+    const CH = [['drdo','#1d3a57','1958','DRDO','We are everywhere,','we are DRDO.','The labs behind Agni, Tejas and Arjun, since 1958.'],
+      ['himalaya','#262626','2,400','Himalaya','The mountains','are calling.','2,400 km of ranges across five countries, on a bomber jacket.'],
+      ['everest','#9a3412','8,848','Everest','8,848.86 metres,','Mount Everest.','The world’s highest peak, printed big on the back.'],
+      ['rafale','#4a5a35','2020','Rafale','Inside the roundel,','Rafale.','The fighter that joined the Indian Air Force in 2020.'],
+      ['arjun','#23432c','MK-1','Arjun','Built at Avadi,','Arjun MK-1.','India’s main battle tank, designed by DRDO.']];
+    const toChap = k => { if (!S.scrolly) { this.setState({ chap: k }); return; }
+      const el = document.getElementById('tl-story'); if (!el) return; const total = el.offsetHeight - el.firstElementChild.offsetHeight;
+      const hd = parseFloat(getComputedStyle(el).getPropertyValue('--hdr')) || 0;
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - hd + total * (k + 0.02) / this.N + 1, behavior: this.rm ? 'auto' : 'smooth' }); };
+    const chapters = CH.map(([id, tint, big, short, light, bold, line], k) => { const on = k === S.chap, p = byId[id]; return { ...card(p), big, short, light, bold, line, n: '0' + (k + 1), kindLower: p.kind.toLowerCase(),
+      cls: 'tl-st-ch' + (on ? ' is-on' : ''), hidden: on ? 'false' : 'true', tab: on ? '0' : '-1', current: on ? 'step' : 'false',
+      stageCls: 'tl-st-slot' + (on ? ' is-on' : '') + (k < S.chap ? ' is-past' : ''), railCls: 'tl-plain tl-st-rb' + (on ? ' is-on' : ''), go: () => toChap(k) }; });
+    const story = { cls: 'tl-story tl-story5' + (S.scrolly ? ' is-scrolly' : ' is-auto') + (S.playing ? '' : ' is-paused'), bg: 'background-color: ' + CH[S.chap][1], bar: 'transform: scaleX(' + ((S.chap + 1) / this.N) + ')' };
+    const types = Object.keys(TYPE).map(k => { const n = P.filter(p => p.type === k); return { name: TYPE[k], img: n[0].front, countText: n.length === 1 ? '1 design' : n.length + ' designs', go: goC(k) }; });
+    // collection list
+    const keyName = k => k === 'all' ? 'All designs' : k === 'new' ? 'New in' : COL[k] ? COL[k].name : TYPE[k];
+    let list = P.filter(p => S.c === 'all' || S.c === 'new' || p.col === S.c || p.type === S.c);
+    if (S.sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
+    if (S.sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
+    const curCol = { name: keyName(S.c), blurb: S.c === 'all' ? 'Every Totallocha design, each with a story from India behind it.' : S.c === 'new' ? 'The latest drops, fresh from the print table.' : COL[S.c] ? COL[S.c].blurb : 'Every ' + TYPE[S.c].toLowerCase().replace(/s$/, '') + ' we make, front and back.' };
+    const chips = ['all','defence','terrain','oversized','tee','sweat','jacket'].map(k => ({ label: k === 'all' ? 'All' : keyName(k), on: (k === S.c || (k === 'all' && S.c === 'new')) ? 'true' : 'false', cls: (k === S.c || (k === 'all' && S.c === 'new')) ? 'tl-chip is-on' : 'tl-chip', pick: () => this.setState({ c: k }) }));
+    // search
+    const q = S.query.trim().toLowerCase();
+    const results = q ? P.filter(p => (p.title + ' ' + p.colName + ' ' + p.typeName + ' ' + p.story).toLowerCase().includes(q)) : [];
+    // product
+    const pr = byId[S.pid] || P[0];
+    const views = [['Front', pr.front], ['Back', pr.back]].map(([label, src], k) => ({ label, src, on: k === S.view ? 'true' : 'false', cls: 'tl-thumb' + (k === S.view ? ' is-on' : ''), pick: () => this.setState({ view: k }) }));
+    const sold = SOLD[pr.id] || [];
+    const sizes = ['S','M','L','XL','XXL'].map(s => { const out = sold.includes(s); return { label: s, dis: out, aria: out ? s + ', sold out' : 'Size ' + s, on: s === S.size ? 'true' : 'false', cls: 'tl-size' + (s === S.size ? ' is-on' : ''), pick: () => { if (!out) this.setState({ size: s, sizeErr: false }); } }; });
+    const soldOut = { any: sold.length > 0, text: sold.length ? 'Size ' + sold.join(', ') + ' is sold out.' : '' };
+    const A = [['Fabric and fit', pr.kind + '. Fabric, GSM and care: [to be confirmed by Totallocha].'], ['Delivery and returns', 'Your delivery date shows at checkout for your PIN code. Stock designs can be returned within [X] days; refunds go back to your original payment method.'], ['Size guide', 'Chest and length for S to XXL: [size chart to be added by Totallocha].']];
+    const acc = A.map(([title, body], k) => ({ title, body, open: S.open === k, sign: S.open === k ? '−' : '+', toggle: () => this.setState({ open: S.open === k ? -1 : k }) }));
+    const prc = card(pr);
+    const prod = { ...prc, wishLabel: prc.wished ? 'Remove from wishlist' : 'Save to wishlist', heartFill: prc.wished ? 'currentColor' : 'none', goCol: goC(pr.col) };
+    const related = P.filter(p => p.id !== pr.id).sort((a, b) => (b.col === pr.col) - (a.col === pr.col)).slice(0, 4).map(card);
+    const addToCart = () => {
+      if (!S.size) { this.setState({ sizeErr: true }); return; }
+      const cart = S.cart.slice(); const i = cart.findIndex(x => x.id === pr.id && x.size === S.size);
+      if (i >= 0) cart[i] = { ...cart[i], qty: cart[i].qty + 1 }; else cart.push({ id: pr.id, size: S.size, qty: 1 });
+      this.setState({ cart }); this.say(pr.name + ', size ' + S.size + ', added to cart', true);
+    };
+    // cart
+    const setLine = (k, qty) => { const cart = S.cart.slice(); if (qty <= 0) cart.splice(k, 1); else cart[k] = { ...cart[k], qty }; this.setState({ cart }); };
+    const lines = S.cart.map((l, k) => { const p = byId[l.id]; return { ...p, qty: l.qty, variant: p.colour + ' · Size ' + l.size, variantShort: l.size, lineText: fmt(p.price * l.qty),
+      inc: () => setLine(k, l.qty + 1), dec: () => setLine(k, l.qty - 1), remove: () => { setLine(k, 0); this.say(p.name + ' removed'); },
+      save: () => { setLine(k, 0); if (!wishSet.has(p.id)) this.setState({ wish: S.wish.concat(p.id) }); this.say('Moved to wishlist'); }, open: () => openP(p.id) }; });
+    const cartCount = S.cart.reduce((s, l) => s + l.qty, 0);
+    const sub = S.cart.reduce((s, l) => s + byId[l.id].price * l.qty, 0);
+    // checkout validation
+    const f = S.f, digits = v => (v || '').replace(/\D/g, '');
+    const v = { phone: digits(f.phone).length !== 10, otp: !S.otpSent || digits(f.otp).length !== 6, name: !f.name.trim(), pin: digits(f.pin).length !== 6, city: !f.city.trim(), addr: !f.addr.trim(), agree: !S.agreed };
+    const e = {}; Object.keys(v).forEach(k => e[k] = S.tried && v[k]); e.addrAny = e.name || e.pin || e.city || e.addr;
+    const errCount = Object.keys(v).filter(k => v[k]).length;
+    const setF = k => ev => this.setState({ f: { ...S.f, [k]: ev && ev.target ? ev.target.value : ev } });
+    const set = {}; ['phone','otp','name','pin','city','addr'].forEach(k => set[k] = setF(k));
+    const M = [['upi','UPI · recommended','Opens GPay, PhonePe, Paytm or any UPI app'],['card','Credit or debit card','Visa, Mastercard, RuPay'],['net','Net banking','All major Indian banks'],['cod','Cash on delivery','Extra fee of [₹ —] · confirm by OTP · not for custom orders']];
+    const methods = M.map(([id, title, sub2]) => ({ title, sub: sub2, on: id === S.method ? 'true' : 'false', pick: () => this.setState({ method: id }),
+      style: 'display: flex; gap: 14px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 10px; background: #fff; cursor: pointer; font: inherit; color: #171717; border: ' + (id === S.method ? '1.5px solid #171717' : '1px solid #e5e5e5'),
+      dot: 'width: 8px; height: 8px; border-radius: 999px; background: ' + (id === S.method ? '#171717' : 'transparent') }));
+    const contactOk = !v.phone && !v.otp, addrOk = !v.name && !v.pin && !v.city && !v.addr;
+    const stepStyle = done => 'padding: 6px 12px; border-radius: 999px; border: 1px solid ' + (done ? '#171717' : '#e5e5e5') + '; background: ' + (done ? '#171717' : '#fff') + '; color: ' + (done ? '#fafafa' : '#525252');
+    const steps = [{ label: (contactOk ? '✓ ' : '1 ') + 'Contact', style: stepStyle(contactOk) }, { label: (addrOk ? '✓ ' : '2 ') + 'Address', style: stepStyle(addrOk) }, { label: '3 Payment', style: stepStyle(contactOk && addrOk && S.agreed) }];
+    const orderTotal = o => o.lines.reduce((s, [id, n]) => s + byId[id].price * n, 0);
+    const orderCount = o => o.lines.reduce((s, [, n]) => s + n, 0);
+    const placeOrder = () => {
+      const no = '#TL-' + (1046 + S.orders.filter(o => !o.sample).length);
+      const method = M.find(m => m[0] === S.method)[1].replace(' · recommended', '');
+      const order = { no, customer: f.name.trim() || 'Guest', city: f.city.trim() || '—', when: 'Just now', lines: S.cart.map(l => [l.id, l.qty]), method, paid: S.method !== 'cod', phone: digits(f.phone), step: 0 };
+      const first = (f.name.trim().split(' ')[0]) || 'friend';
+      const items = cartCount === 1 ? 'Your order is' : 'Your ' + cartCount + ' items are';
+      this.setState({ orders: [order].concat(S.orders), last: { no, first, items }, cart: [], tried: false, agreed: false, otpSent: false, f: { phone: '', otp: '', name: '', pin: '', city: '', addr: '' } });
+      this.go('done');
+    };
+    const pay = ev => { if (ev && ev.preventDefault) ev.preventDefault(); if (errCount) { this.setState({ tried: true }); return; }
+      if (S.method === 'cod') { placeOrder(); return; }
+      this.go('paying'); this.pt = setTimeout(() => { if (this.state.simFail) this.go('failed'); else placeOrder(); }, 1600); };
+    const STEPS = ['Placed','Packed','Shipped','Out for delivery','Delivered'];
+    const setStep = (no, step) => this.setState({ orders: this.state.orders.map(o => o.no === no ? { ...o, step } : o) });
+    const mine = S.orders.filter(o => !o.sample);
+    const orders = mine.map(o => { const n = orderCount(o); return { ...o, countText: n === 1 ? '1 item' : n + ' items', totalText: fmt(orderTotal(o)) + ' + shipping',
+      track: STEPS.map((label, k) => ({ label, style: 'padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid ' + (k <= o.step ? '#171717' : '#e5e5e5') + '; background: ' + (k <= o.step ? '#171717' : '#fff') + '; color: ' + (k <= o.step ? '#fafafa' : '#737373') })) }; });
+    // admin
+    const TABS = [['all','All'],['0','New'],['1','Packed'],['2','Shipped'],['3','Out for delivery'],['4','Delivered']];
+    const adminTabs = TABS.map(([k, label]) => { const n = k === 'all' ? S.orders.length : S.orders.filter(o => String(o.step) === k).length; const on = k === S.adminTab;
+      return { label: label + ' (' + n + ')', on: on ? 'true' : 'false', cls: on ? 'tl-chip is-on' : 'tl-chip', pick: () => this.setState({ adminTab: k }) }; });
+    const rows = S.orders.filter(o => S.adminTab === 'all' || String(o.step) === S.adminTab);
+    const adminRows = rows.map(o => ({ no: o.no, when: o.when, customer: o.customer, city: o.city, selId: 'st-' + o.no.replace(/\W/g, ''),
+      itemsText: o.lines.map(([id, n]) => byId[id].name + (n > 1 ? ' × ' + n : '')).join(', '), totalText: fmt(orderTotal(o)),
+      payText: o.paid ? 'Paid · ' + o.method : 'COD · to collect', payCls: o.paid ? 'tl-pay is-paid' : 'tl-pay is-cod',
+      stepVal: String(o.step), setStep: ev => { setStep(o.no, parseInt(ev.target.value, 10)); this.say(o.no + ' marked ' + STEPS[parseInt(ev.target.value, 10)].toLowerCase()); },
+      done: o.step >= 4, nextLabel: o.step >= 4 ? 'Done' : 'Mark ' + STEPS[o.step + 1].toLowerCase(),
+      advance: () => { if (o.step < 4) { setStep(o.no, o.step + 1); this.say(o.no + ' marked ' + STEPS[o.step + 1].toLowerCase()); } } }));
+    const kpis = [
+      { label: 'Orders', value: String(S.orders.length) },
+      { label: 'Revenue', value: fmt(S.orders.reduce((s, o) => s + orderTotal(o), 0)) },
+      { label: 'To pack', value: String(S.orders.filter(o => o.step === 0).length) },
+      { label: 'Cash to collect', value: fmt(S.orders.filter(o => !o.paid && o.step < 4).reduce((s, o) => s + orderTotal(o), 0)) }
+    ];
+    // custom
+    const cqn = parseInt(S.cq, 10) || 0;
+    const tierText = cqn >= 10 ? 'Price per piece for ' + cqn + ' pieces: [₹ — ] (tiers to be set by Totallocha)' : 'Tiers: 10–24, 25–49, 50–99 and 100+ pieces · prices to be set by Totallocha';
+    const customBad = cqn < 10 || digits(S.cphone).length !== 10;
+    const wishList = S.wish.map(id => card(byId[id]));
+    const scrollStrip = d => { const el = document.getElementById('tl-strip'); if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: this.rm ? 'auto' : 'smooth' }); };
+    return {
+      is, menu, slides, hx, chapters, story, types, scrolly: S.scrolly, notScrolly: !S.scrolly, newIn: P.map(card),
+      hxPrev: () => hxGo(-1), hxNext: () => hxGo(1),
+      hxDown: ev => { this.sx = ev.clientX; }, hxUp: ev => { if (this.sx == null) return; const dx = ev.clientX - this.sx; this.sx = null; if (Math.abs(dx) > 60) hxGo(dx < 0 ? 1 : -1); },
+      playing: S.playing, paused: !S.playing, playLabel: S.playing ? 'Pause' : 'Play', playAria: S.playing ? 'Pause the stories' : 'Play the stories', togglePlay: () => this.setState({ playing: !S.playing }),
+      stripPrev: () => scrollStrip(-1), stripNext: () => scrollStrip(1),
+      list: list.map(card), listCountText: list.length === 1 ? '1 design' : list.length + ' designs', listEmpty: list.length === 0, curCol, chips, sort: S.sort,
+      setSort: ev => this.setState({ sort: ev.target.value }),
+      query: S.query, setQuery: ev => this.setState({ query: ev.target.value }), results: results.map(card),
+      searchStatus: q ? (results.length === 1 ? '1 design found' : results.length + ' designs found') : 'Start typing to search ' + P.length + ' designs',
+      prod, views, pdpCls: 'tl-fc tl-fc-pdp' + (S.view === 1 ? ' is-flip' : ''), flipView: () => this.setState({ view: S.view ? 0 : 1 }),
+      flipAria: S.view ? 'Show the front' : 'Show the back', flipHint: S.view ? 'Tap to see the front' : 'Tap to see the back',
+      sizes, soldOut, sizeName: S.size || 'Choose a size', sizeErr: S.sizeErr, acc, related, addToCart,
+      notifyMe: () => this.say('We’ll message you on WhatsApp when it’s back'),
+      pdpPin: S.pdpPin, setPdpPin: ev => this.setState({ pdpPin: ev.target.value }),
+      checkPin: () => this.setState({ pinMsg: digits(S.pdpPin).length === 6 ? 'Delivers to ' + digits(S.pdpPin) + '. The exact date shows at checkout once courier rates are connected.' : 'Enter a 6-digit PIN code.' }),
+      pinMsg: S.pinMsg,
+      lines, cartCount, cartEmpty: lines.length === 0, cartHasItems: lines.length > 0, subText: fmt(sub),
+      coupon: S.coupon, setCoupon: ev => this.setState({ coupon: ev.target.value, couponErr: false }), couponErr: S.couponErr, applyCoupon: () => this.setState({ couponErr: !!S.coupon.trim() }),
+      f, set, e, otpSent: S.otpSent, otpBtn: S.otpSent ? 'Resend OTP' : 'Send OTP',
+      sendOtp: () => { if (digits(f.phone).length !== 10) { this.setState({ tried: true }); return; } this.setState({ otpSent: true }); this.say('OTP sent to +91 ' + digits(f.phone)); },
+      methods, isCod: S.method === 'cod', agreed: S.agreed, setAgreed: val => this.setState({ agreed: !!val }), optin: S.optin, setOptin: val => this.setState({ optin: !!val }),
+      simFail: S.simFail, setSimFail: val => this.setState({ simFail: !!val }), steps, formErrCount: S.tried ? errCount : 0,
+      payLabel: S.method === 'cod' ? 'Place order · pay on delivery' : 'Pay ' + fmt(sub) + ' + shipping', pay, retry: () => pay(),
+      last: S.last || { no: '', first: '', items: '' }, orders, noOrders: orders.length === 0,
+      adminTabs, adminRows, adminEmpty: adminRows.length === 0, kpis,
+      aboutA: byId.everest.back, aboutB: byId.rafale.back,
+      wishList, wishCountNum: S.wish.length, wishEmpty: S.wish.length === 0, wishAria: 'Wishlist, ' + S.wish.length + ' items',
+      cartAria: 'Cart, ' + cartCount + (cartCount === 1 ? ' item' : ' items'), itemsText: cartCount === 1 ? '1 item' : cartCount + ' items',
+      cq: S.cq, setCq: ev => this.setState({ cq: ev.target.value }), cphone: S.cphone, setCphone: ev => this.setState({ cphone: ev.target.value }), cnote: S.cnote, setCnote: ev => this.setState({ cnote: ev.target.value }),
+      tierText, customErr: S.customTried && customBad, customSent: S.customSent, customForm: !S.customSent,
+      sendCustom: ev => { if (ev && ev.preventDefault) ev.preventDefault(); if (customBad) { this.setState({ customTried: true }); return; } this.setState({ customSent: true }); },
+      toast: S.toast, toastCart: S.toastCart, waToast: () => this.say('WhatsApp opens here in the live site'),
+      callToast: () => this.say('Calling opens here in the live site'), igToast: () => this.say('Instagram opens here in the live site'), liToast: () => this.say('LinkedIn opens here in the live site'),
+      goHome: () => this.go('home'), goAll: () => this.go('collection', { c: 'all' }), goNew: () => this.go('collection', { c: 'new' }), goAbout: () => this.go('about'), goAdmin: () => this.go('admin'),
+      goSearch: () => this.go('search'), goWish: () => this.go('wish'),
+      goAccount: () => this.go('account'), goCart: () => this.go('cart'), goCheckout: () => this.go(cartCount ? 'checkout' : 'cart'), goCustom: () => this.go('custom', { customSent: false, customTried: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
